@@ -1,0 +1,173 @@
+// Use DBML to define your database structure
+// Docs: https://dbml.dbdiagram.io/docs
+
+table third_parties {
+  id integer [pk, increment]
+  create_date timestamp
+  update_date timestamp
+  state bool
+  type_document integer(2)
+  documento_nro varchar(20)
+  first_name varchar(60)
+  second_name varchar(60)
+  last_name varchar(60)
+  second_last_name varchar(60)
+  bussiness_name varcha(120)
+  address varchar(150)
+  phone varchar(20)
+  email varchar(100)
+  city varchar(60)
+}
+
+Enum type_client {
+  Health
+  Business
+  School
+  Tourism
+  Particular
+  Government
+}
+table clients {
+  id integer [pk, increment]
+  create_date timestamp
+  update_date timestamp
+  state bool
+  third_party_id integer [ref: - third_parties.id]
+  category_sector type_client(100)
+}
+
+Enum type_provider {
+  Insurer
+  Transport
+  CDA
+  Mechanical
+}
+table providers {
+  id integer [pk, increment]
+  create_date timestamp
+  update_date timestamp
+  state bool
+  third_party_id integer [ref: - third_parties.id]
+  type_provider type_provider(100)
+}
+
+table drivers {
+  id integer [pk, increment]
+  create_date timestamp
+  update_date timestamp
+  state bool
+  third_party_id integer [ref: - third_parties.id]
+  category_license varchar(3)
+  license_expiration_date date
+  document_license_expiration varchar(200)
+  last_social_security_payment_date date
+  document_last_social_security_payment varchar(200)
+  document_basic_mechanics_course varchar(200)
+  document_first_aid_course varchar(200)
+  document_defensive_driving_course varchar(200)
+}
+
+table owners {
+  id integer [pk, increment]
+  create_date timestamp
+  update_date timestamp
+  state bool
+  third_party_id integer [ref: - third_parties.id]
+}
+
+Enum type_administrative {
+  Convention
+  Responsible
+  Monitor
+}
+table administrative {
+  id integer [pk, increment]
+  create_date timestamp
+  update_date timestamp
+  state bool
+  third_party_id integer [ref: - third_parties.id]
+  type_administrative type_administrative
+}
+//Revisar la relacion del contrator
+//Revisar la relacion del incharge
+table vehicles {
+  id integer [pk, increment]
+  create_date timestamp
+  update_date timestamp
+  state bool
+  plate varchar(10)
+  mileage integer(20)
+  brand varchar(60)
+  line varchar(60)
+  model varchar(6)
+  cylinder integer(6)
+  color varchar(20)
+  service varchar(30)
+  vehicle_class varchar(30)
+  body_type varchar(30)
+  engine_type varchar(30)
+  passengers integer(3)
+  number_motor varchar(80)
+  number_chassis varchar(80)
+  internal_number varchar(80)
+  date_mileage date
+  owner_id integer [ref: > owners.id]
+  contractor_id integer [ref: > providers.id]
+  incharge interger [ref: > administrative.id]
+  agreement integer [ref: > administrative.id]
+}
+
+Table driver_vehicle {
+  driver_id integer pk [ref: > drivers.id]
+  vehicle_id integer pk [ref: > vehicles.id]
+  assigned_at timestamp
+}
+
+Enum type_contracts {
+  Contract_business_transport 
+  Student_transport_contract 
+  Contract_tourist_transport
+  Contract_specific_group_users
+  Health_transportation_contract
+}
+table contracts {
+  id integer [pk, increment]
+  create_date timestamp
+  update_date timestamp
+  state bool
+  type_contract type_contracts
+  registration_date date
+  initial_date date
+  end_date date
+  entity_id integer [ref: > clients.id]
+  responsible_id integer [ref: > administrative.id]
+  object_contract varchar(200)
+  advance integer(5)
+  rute bool
+  passenger_valid bool
+}
+
+table fuec {
+  id integer [pk, increment]
+  create_date timestamp
+  update_date timestamp
+  state bool
+  contract_id integer [ref: > contracts.id]
+  responsible_id integer [ref: > administrative.id]
+  vehicle_id integer [ref: > vehicles.id]
+  departament_id integer
+  initial_date date
+  end_date date
+  agreement_id integer [ref: > administrative.id]
+  predefined_route_id integer [ref: - predefined_route.id]
+  observations varchar(200)
+}
+
+table predefined_route {
+  id integer [pk, increment]
+  create_date timestamp
+  update_date timestamp
+  state bool
+  route_origin varchar
+  route_destination varchar
+}

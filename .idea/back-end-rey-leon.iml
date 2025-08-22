@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module type="JAVA_MODULE" version="4">
+  <component name="NewModuleRootManager" LANGUAGE_LEVEL="JDK_21" inherit-compiler-output="true">
+    <exclude-output />
+    <content url="file://$MODULE_DIR$">
+      <sourceFolder url="file://$MODULE_DIR$/plattaform/src/main/java" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/plattaform/src/main/java/com/bussiness/rey/leon/plattaform/service/interface" isTestSource="false" generated="true" />
+    </content>
+    <content url="file://$MODULE_DIR$/plattaform/src/main/java/com/bussiness/rey/leon/plattaform/service/interface" />
+    <orderEntry type="inheritedJdk" />
+    <orderEntry type="sourceFolder" forTests="false" />
+    <orderEntry type="library" name="Maven: org.springframework.boot:spring-boot-autoconfigure:3.4.5" level="project" />
+    <orderEntry type="library" name="Maven: org.springframework.boot:spring-boot:3.4.5" level="project" />
+    <orderEntry type="library" name="Maven: org.springframework:spring-web:6.2.6" level="project" />
+    <orderEntry type="library" name="Maven: org.xhtmlrenderer:flying-saucer-pdf-openpdf:9.1.22" level="project" />
+    <orderEntry type="library" name="Maven: org.springframework:spring-core:6.2.6" level="project" />
+    <orderEntry type="library" name="Maven: org.springframework:spring-context:6.2.6" level="project" />
+    <orderEntry type="library" name="Maven: org.springframework:spring-beans:6.2.6" level="project" />
+    <orderEntry type="library" name="Maven: org.springframework.security:spring-security-web:6.4.5" level="project" />
+    <orderEntry type="library" name="Maven: org.springframework.security:spring-security-config:6.4.5" level="project" />
+    <orderEntry type="library" name="Maven: com.github.librepdf:openpdf:1.3.29" level="project" />
+  </component>
+</module>
